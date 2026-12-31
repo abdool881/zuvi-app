@@ -4,10 +4,15 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "vitest run",
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "typecheck": "tsc",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "knip": "knip",
+    "check": "npm run typecheck && npm run lint && prettier --check . && npm run knip && npm test && npm run build"
   },
   "repository": {
     "type": "git",
@@ -40,7 +45,6 @@
     "@vitejs/plugin-react": "^6.4.0",
     "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "globals": "^17.15.1",
     "jsdom": "^31.3.0",
     "knip": "^6.59.0",
     "prettier": "^3.10.3",
