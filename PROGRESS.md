@@ -15,3 +15,4 @@ Test by hand: npm run dev, then open each tab.
 
 Added: light, dark and system theme (button on Home, saved on device).
 Test by hand: tap the theme button, reload, and check the choice stays.
+Added: hide balance (eye button on Home, saved on device).
