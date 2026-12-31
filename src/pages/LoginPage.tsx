@@ -1,14 +1,19 @@
 import { useState, type FormEvent } from 'react'
-import { authenticate } from '../features/auth/auth'
+import { authenticate, type Mode } from '../features/auth/auth'
 import { Button } from '../ui/Button'
 import { Input } from '../ui/Input'
 import { Screen } from '../ui/Screen'
 
+const text = {
+  login: { title: 'Log in', action: 'Log in' },
+  signup: { title: 'Create account', action: 'Sign up' },
+  forgot: { title: 'Reset password', action: 'Send reset link' },
+}
+
 export function LoginPage() {
-  const [mode, setMode] = useState<'login' | 'signup'>('login')
+  const [mode, setMode] = useState<Mode>('login')
   const [message, setMessage] = useState<string>()
   const [busy, setBusy] = useState(false)
-  const login = mode === 'login'
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -18,34 +23,46 @@ export function LoginPage() {
       await authenticate(
         mode,
         String(form.get('email')),
-        String(form.get('password')),
+        String(form.get('password') ?? ''),
       ),
     )
     setBusy(false)
   }
 
+  function change(next: Mode) {
+    setMode(next)
+    setMessage(undefined)
+  }
+
   return (
-    <Screen title={login ? 'Log in' : 'Create account'}>
+    <Screen title={text[mode].title}>
       <form className="space-y-4" onSubmit={submit}>
         <Input label="Email" name="email" type="email" required />
-        <Input
-          label="Password"
-          name="password"
-          type="password"
-          minLength={8}
-          required
-        />
+        {mode !== 'forgot' && (
+          <Input
+            label="Password"
+            name="password"
+            type="password"
+            minLength={8}
+            required
+          />
+        )}
         {message && <p role="alert">{message}</p>}
         <Button type="submit" disabled={busy}>
-          {login ? 'Log in' : 'Sign up'}
+          {text[mode].action}
         </Button>
       </form>
       <Button
         variant="secondary"
-        onClick={() => setMode(login ? 'signup' : 'login')}
+        onClick={() => change(mode === 'login' ? 'signup' : 'login')}
       >
-        {login ? 'Create an account' : 'I already have an account'}
+        {mode === 'login' ? 'Create an account' : 'Back to log in'}
       </Button>
+      {mode === 'login' && (
+        <Button variant="secondary" onClick={() => change('forgot')}>
+          Forgot password?
+        </Button>
+      )}
     </Screen>
   )
 }
