@@ -37,6 +37,7 @@ lending, holding users' money, market intelligence.
 - Recharts, lucide-react
 - Supabase: Postgres, Auth (email and password), Edge Functions
 - Paystack for subscriptions
+- Vercel for hosting
 - Vitest, Testing Library, Playwright, ESLint, Prettier, knip
 
 ## 3. Architecture
