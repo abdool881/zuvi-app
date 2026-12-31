@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router'
 import { Button } from '../ui/Button'
 import { Card } from '../ui/Card'
+import { CurrencyToggle } from '../ui/CurrencyToggle'
 import { HideButton } from '../ui/HideButton'
 import { Money } from '../ui/Money'
 import { Screen } from '../ui/Screen'
@@ -13,7 +14,10 @@ export function HomePage() {
     <Screen title="Home">
       <div className="flex items-center justify-between">
         <SyncStatus synced={false} />
-        <ThemeToggle />
+        <div className="flex">
+          <CurrencyToggle />
+          <ThemeToggle />
+        </div>
       </div>
       <Card dark>
         <div className="flex items-center justify-between">

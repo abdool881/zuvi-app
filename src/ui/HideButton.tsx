@@ -1,16 +1,17 @@
 import { Eye, EyeOff } from 'lucide-react'
-import { useHidden } from '../lib/hidden'
+import { usePreference } from '../lib/preference'
 import { Button } from './Button'
 
 export function HideButton() {
-  const [hidden, toggle] = useHidden()
+  const [value, setValue] = usePreference('hide-balance', 'no')
+  const hidden = value === 'yes'
   const Icon = hidden ? EyeOff : Eye
 
   return (
     <Button
       variant="secondary"
       aria-label={hidden ? 'Show balance' : 'Hide balance'}
-      onClick={toggle}
+      onClick={() => setValue(hidden ? 'no' : 'yes')}
     >
       <Icon size={20} aria-hidden />
     </Button>
