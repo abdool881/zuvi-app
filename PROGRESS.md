@@ -12,3 +12,6 @@ To verify: npm run check, CI, Android install, offline opening.
 Not yet: .env.example (no settings needed until Phase 2).
 
 Test by hand: npm run dev, then open each tab.
+
+Added: light, dark and system theme (button on Home, saved on device).
+Test by hand: tap the theme button, reload, and check the choice stays.
