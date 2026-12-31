@@ -4,6 +4,7 @@ import { Card } from '../ui/Card'
 import { CurrencyToggle } from '../ui/CurrencyToggle'
 import { HideButton } from '../ui/HideButton'
 import { Money } from '../ui/Money'
+import { ProfileMenu } from '../ui/ProfileMenu'
 import { Screen } from '../ui/Screen'
 import { SyncStatus } from '../ui/SyncStatus'
 import { ThemeToggle } from '../ui/ThemeToggle'
@@ -19,6 +20,7 @@ export function HomePage() {
   return (
     <Screen
       title={greeting()}
+      leading={<ProfileMenu />}
       subtitle={<SyncStatus synced={false} />}
       action={<ThemeToggle />}
     >

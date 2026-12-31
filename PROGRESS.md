@@ -17,3 +17,4 @@ Added: light, dark and system theme (button on Home, saved on device).
 Test by hand: tap the theme button, reload, and check the choice stays.
 Added: hide balance (eye button on Home, saved on device).
 Added: NGN/USD view with a sample rate; real rate setting is Phase 2.
+Added: profile side menu with placeholders (Phase 5b makes it work).

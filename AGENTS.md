@@ -106,6 +106,9 @@ Dark mode (same token names):
 - Every screen has loading, empty, error and offline states.
 - Show "Saved on phone" or "Synced".
 
+- Profile icon at the top left of Home opens a side menu: Settings, Manage account,
+  Terms of use, Privacy policy, Support. It is not in the bottom bar.
+
 ## 5. Data model
 
 All business tables have: `id` (UUID made on device), `business_id`, `created_at`,
@@ -207,6 +210,12 @@ Accept: full flow works offline and syncs; stock and debts are correct.
 Home, profit, best sellers, dead stock, low stock, top customers, supplier
 spend and price changes.
 Accept: results match hand-worked test data, including returns and part payments.
+
+### Phase 5b: Profile and settings
+Make the side menu work: Settings (theme, currency, USD rate), Manage account
+(business details, staff, password, logout), Support, and links to the legal pages
+(their text comes in Phase 6). Subscription is added in Phase 7.
+Accept: every item opens a working screen; staff see only what their role allows.
 
 ### Phase 6: Pilot readiness
 CSV export, error monitoring, backup and restore steps, privacy policy and terms
