@@ -3,11 +3,13 @@ import { Button } from '../ui/Button'
 import { Card } from '../ui/Card'
 import { Money } from '../ui/Money'
 import { Screen } from '../ui/Screen'
+import { SyncStatus } from '../ui/SyncStatus'
 
 export function HomePage() {
   const navigate = useNavigate()
   return (
     <Screen title="Home">
+      <SyncStatus synced={false} />
       <Card dark>
         <p>Today's sales</p>
         <Money kobo={0} />

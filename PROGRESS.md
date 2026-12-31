@@ -1,0 +1,14 @@
+# Progress
+
+## Phase 1: setup and design system
+
+Done: tooling, design tokens, shared components, pages, bottom bar, PWA, CI.
+
+Decisions: screens live in src/pages; hosted on Vercel; TypeScript 6.0;
+added @fontsource/instrument-sans for offline fonts.
+
+To verify: npm run check, CI, Android install, offline opening.
+
+Not yet: .env.example (no settings needed until Phase 2).
+
+Test by hand: npm run dev, then open each tab.
