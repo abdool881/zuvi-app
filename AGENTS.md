@@ -49,6 +49,7 @@ Screens -> feature hooks -> repositories -> Dexie -> outbox -> sync -> Supabase
 ```
 src/
   app/          routing, providers, layout
+  pages/        one file per screen
   features/     auth, products, sales, purchases, customers,
                 suppliers, expenses, reports, settings, billing
   domain/       money, stock, cost, profit, debt

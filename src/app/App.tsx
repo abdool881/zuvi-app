@@ -1,9 +1,20 @@
+import { Route, Routes } from 'react-router'
+import { HomePage } from '../pages/HomePage'
+import { ReportsPage } from '../pages/ReportsPage'
+import { SellPage } from '../pages/SellPage'
+import { StockPage } from '../pages/StockPage'
+import { BottomNav } from '../ui/BottomNav'
+
 export function App() {
   return (
-    <main className="p-4">
-      <div className="rounded-card bg-ink text-page p-6">
-        <h1 className="text-2xl font-semibold">Business Manager</h1>
-      </div>
-    </main>
+    <>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/sell" element={<SellPage />} />
+        <Route path="/stock" element={<StockPage />} />
+        <Route path="/reports" element={<ReportsPage />} />
+      </Routes>
+      <BottomNav />
+    </>
   )
 }
