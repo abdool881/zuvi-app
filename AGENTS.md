@@ -80,6 +80,23 @@ hard-coded colours in components.
 | card radius | 24px |
 | buttons, tabs, inputs | full pill |
 
+Dark mode (same token names):
+
+| Token | Value |
+|---|---|
+| page | #0E0E0E |
+| surface | #1A1A1A |
+| ink | #F5F5F5 |
+| muted text | #A3A3A3 |
+| money in | #4ADE80 |
+| money out / danger | #F87171 |
+| due | #FBBF24 on #3A2E12 |
+| pending | #93C5FD on #172A46 |
+
+- Theme: Light, Dark or System (default System). Saved on the device.
+- Hero card: #0E0E0E in light, #242424 in dark, white text in both.
+- Hide balance: one eye button masks every money amount (`₦••••` or `$••••`). Saved on the device.
+- Currency view: NGN (default) or USD. Saved on the device. All money goes through one shared component.
 - Font: Instrument Sans, self-hosted so it works offline.
 - Money: `₦12,500.00`, with the kobo smaller and muted on large figures.
 - Home: greeting; black card (today's sales, profit, hide button, New sale, Add stock);
@@ -96,7 +113,7 @@ All business tables have: `id` (UUID made on device), `business_id`, `created_at
 
 | Table | Fields besides the common ones |
 |---|---|
-| businesses | name, plan, trial_ends_at, paid_until |
+| businesses | name, plan, trial_ends_at, paid_until, usd_rate_kobo? |
 | members | user_id, role (owner or staff) |
 | products | name, unit, price_kobo, reorder_level_milli |
 | customers, suppliers | name, phone |
@@ -120,6 +137,10 @@ Rules:
 
 ## 6. Calculations
 
+- Records are always in NGN kobo. USD is view only: cents = round(kobo * 100 / usd_rate_kobo),
+  where usd_rate_kobo is the kobo value of $1, set by the owner. USD figures use the current
+  rate (including old records) and are labelled estimates. With no rate set, ask for one.
+  Convert totals after adding in kobo. Never store converted amounts.
 - Line total = round(price_kobo * qty_milli / 1000)
 - Revenue = line totals - discounts - returns (includes credit sales)
 - Cost = weighted average cost at the time of sale. On purchase:
@@ -166,10 +187,11 @@ Rules:
 ### Phase 1: Setup and design system
 Project, tooling, folders, tokens, shared components, navigation, PWA shell, CI.
 Accept: `npm run check` passes; app installs on Android and opens offline;
-components match section 4.
+components match section 4, including
+light and dark mode, the hide balance button and the NGN/USD switch (with sample data).
 
 ### Phase 2: Accounts and security
-Sign up, login, password reset, business setup, roles, staff invite, migrations, policies.
+Sign up, login, password reset, business setup, USD rate setting, roles, staff invite, migrations, policies.
 Accept: security tests prove one business cannot read or write another's data.
 
 ### Phase 3: Offline data layer
