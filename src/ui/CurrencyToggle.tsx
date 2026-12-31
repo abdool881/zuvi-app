@@ -4,12 +4,12 @@ export function CurrencyToggle() {
   const [currency, setCurrency] = usePreference('currency', 'NGN')
 
   return (
-    <div className="flex rounded-full bg-hero-ink/10 px-1">
+    <div className="relative flex px-0.5 before:absolute before:inset-x-0 before:inset-y-2 before:rounded-full before:bg-hero-ink/10">
       {['NGN', 'USD'].map((option) => (
         <button
           key={option}
           type="button"
-          className="flex min-h-11 items-center"
+          className="relative flex min-h-11 items-center"
           aria-pressed={option === currency}
           onClick={() => setCurrency(option)}
         >
