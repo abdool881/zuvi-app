@@ -1,5 +1,6 @@
 import { CircleUserRound, X } from 'lucide-react'
 import { useRef } from 'react'
+import { signOut } from '../features/auth/auth'
 import { Button } from './Button'
 
 const items = [
@@ -38,6 +39,7 @@ export function ProfileMenu() {
               <X size={20} aria-hidden />
             </Button>
           </div>
+          <Button onClick={signOut}>Log out</Button>
           {items.map((item) => (
             <p
               key={item}
