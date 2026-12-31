@@ -8,28 +8,34 @@ import { Screen } from '../ui/Screen'
 import { SyncStatus } from '../ui/SyncStatus'
 import { ThemeToggle } from '../ui/ThemeToggle'
 
+function greeting() {
+  const hour = new Date().getHours()
+  if (hour < 12) return 'Good morning'
+  return hour < 17 ? 'Good afternoon' : 'Good evening'
+}
+
 export function HomePage() {
   const navigate = useNavigate()
   return (
-    <Screen title="Home">
-      <div className="flex items-center justify-between">
-        <SyncStatus synced={false} />
-        <div className="flex">
-          <CurrencyToggle />
-          <ThemeToggle />
-        </div>
-      </div>
+    <Screen
+      title={greeting()}
+      subtitle={<SyncStatus synced={false} />}
+      action={<ThemeToggle />}
+    >
       <Card dark>
         <div className="flex items-center justify-between">
-          <p>Today's sales</p>
-          <HideButton />
+          <div className="flex items-center">
+            <p>Today's sales</p>
+            <HideButton />
+          </div>
+          <CurrencyToggle />
         </div>
         <Money kobo={0} />
         <div className="mt-4 flex gap-2">
-          <Button variant="secondary" onClick={() => navigate('/sell')}>
+          <Button variant="light" onClick={() => navigate('/sell')}>
             New sale
           </Button>
-          <Button variant="secondary" onClick={() => navigate('/stock')}>
+          <Button variant="outline" onClick={() => navigate('/stock')}>
             Add stock
           </Button>
         </div>

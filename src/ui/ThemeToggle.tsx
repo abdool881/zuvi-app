@@ -19,8 +19,10 @@ export function ThemeToggle() {
   }
 
   return (
-    <Button variant="secondary" aria-label={`Theme: ${label}`} onClick={change}>
-      <Icon size={20} aria-hidden />
-    </Button>
+    <div className="rounded-full bg-surface">
+      <Button variant="icon" aria-label={`Theme: ${label}`} onClick={change}>
+        <Icon size={20} aria-hidden />
+      </Button>
+    </div>
   )
 }

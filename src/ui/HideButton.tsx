@@ -9,11 +9,11 @@ export function HideButton() {
 
   return (
     <Button
-      variant="secondary"
+      variant="icon"
       aria-label={hidden ? 'Show balance' : 'Hide balance'}
       onClick={() => setValue(hidden ? 'no' : 'yes')}
     >
-      <Icon size={20} aria-hidden />
+      <Icon size={18} aria-hidden />
     </Button>
   )
 }
