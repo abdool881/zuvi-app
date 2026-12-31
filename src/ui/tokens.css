@@ -1,0 +1,21 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-page: #ffffff;
+  --color-surface: #f4f4f4;
+  --color-ink: #0e0e0e;
+  --color-muted: #5c5c5c;
+  --color-money-in: #0f7a3d;
+  --color-danger: #c62828;
+  --color-due: #8a5a00;
+  --color-due-bg: #fbefd6;
+  --color-pending: #1f5fbf;
+  --color-pending-bg: #e3edfb;
+  --radius-card: 24px;
+  --font-sans: 'Instrument Sans', system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+}
